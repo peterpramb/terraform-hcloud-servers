@@ -13,11 +13,11 @@ locals {
       "network"  = null,
       "networks" = [
         for network in hcloud_server_network.networks : network
-          if(tostring(network.server_id) == server.id)
+          if(tostring(network.server_id) == tostring(server.id))
       ],
       "rdns"     = [
         for rdns in hcloud_rdns.server_rdns : rdns
-          if(tostring(rdns.server_id) == server.id)
+          if(tostring(rdns.server_id) == tostring(server.id))
       ]
     })
   ]

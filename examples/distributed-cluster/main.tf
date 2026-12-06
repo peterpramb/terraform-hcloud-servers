@@ -15,7 +15,6 @@ locals {
       "image"       = var.server_image
       "server_type" = var.server_type
       "backups"     = false
-      "datacenter"  = null
       "dns_ptr"     = "${var.server_prefix}${index}.${var.server_domain}"
       "firewalls"   = []
       "iso"         = null

@@ -64,7 +64,6 @@ resource "hcloud_server" "servers" {
   image              = each.value.image
   server_type        = each.value.server_type
   backups            = each.value.backups
-  datacenter         = each.value.datacenter
   delete_protection  = each.value.protection
   firewall_ids       = each.value.firewalls
   iso                = each.value.iso

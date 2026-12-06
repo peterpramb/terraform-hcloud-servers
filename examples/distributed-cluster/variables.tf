@@ -59,7 +59,7 @@ variable "server_subnet" {
 variable "server_type" {
   description = "The type of servers to manage."
   type        = string
-  default     = "cx11"
+  default     = "cpx12"
 }
 
 variable "labels" {

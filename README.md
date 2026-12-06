@@ -1,6 +1,6 @@
 [![License](https://img.shields.io/github/license/peterpramb/terraform-hcloud-servers)](https://github.com/peterpramb/terraform-hcloud-servers/blob/master/LICENSE)
 [![Latest Release](https://img.shields.io/github/v/release/peterpramb/terraform-hcloud-servers?sort=semver)](https://github.com/peterpramb/terraform-hcloud-servers/releases/latest)
-[![Terraform Version](https://img.shields.io/badge/terraform-%E2%89%A5%200.13.0-623ce4)](https://www.terraform.io)
+[![Terraform Version](https://img.shields.io/badge/terraform-%E2%89%A5%201.13-623ce4)](https://www.terraform.io)
 
 
 # terraform-hcloud-servers
@@ -24,9 +24,8 @@ module "server" {
     {
       name        = "server-1.example.net"
       image       = "rocky-9"
-      server_type = "cx11"
+      server_type = "cpx12"
       backups     = false
-      datacenter  = null
       dns_ptr     = "server-1.example.net"
       firewalls   = []
       iso         = null
@@ -67,14 +66,14 @@ See [examples](https://github.com/peterpramb/terraform-hcloud-servers/blob/maste
 
 | Name | Version |
 |------|---------|
-| [terraform](https://www.terraform.io) | &ge; 0.13 |
+| [terraform](https://www.terraform.io) | &ge; 1.13 |
 
 
 ## Providers
 
 | Name | Version |
 |------|---------|
-| [hcloud](https://registry.terraform.io/providers/hetznercloud/hcloud) | &ge; 1.35 |
+| [hcloud](https://registry.terraform.io/providers/hetznercloud/hcloud) | &ge; 1.58 |
 
 
 ## Inputs
@@ -92,7 +91,6 @@ See [examples](https://github.com/peterpramb/terraform-hcloud-servers/blob/maste
 | [image](https://registry.terraform.io/providers/hetznercloud/hcloud/latest/docs/resources/server#image) | Name or ID of the server image. | string | yes |
 | [server\_type](https://registry.terraform.io/providers/hetznercloud/hcloud/latest/docs/resources/server#server_type) | Type of the server to be created. | string | yes |
 | [backups](https://registry.terraform.io/providers/hetznercloud/hcloud/latest/docs/resources/server#backups) | Enable backups for the server. | bool | no |
-| [datacenter](https://registry.terraform.io/providers/hetznercloud/hcloud/latest/docs/resources/server#datacenter) | Name of the datacenter to create the server in. | string | no |
 | [dns\_ptr](https://registry.terraform.io/providers/hetznercloud/hcloud/latest/docs/resources/rdns#dns_ptr) | DNS name the host IPs should resolve to. | string | no |
 | [firewalls](https://registry.terraform.io/providers/hetznercloud/hcloud/latest/docs/resources/server#firewall_ids) | List of firewall IDs to assign to the server. | list(number) | no |
 | [iso](https://registry.terraform.io/providers/hetznercloud/hcloud/latest/docs/resources/server#iso) | Name or ID of the ISO image to mount. | string | no |
@@ -133,9 +131,8 @@ servers = [
   {
     name        = "server-1"
     image       = "rocky-9"
-    server_type = "cx11"
+    server_type = "cpx12"
     backups     = false
-    datacenter  = null
     dns_ptr     = null
     firewalls   = []
     iso         = null
@@ -176,7 +173,6 @@ servers = [
   {
     "backup_window" = ""
     "backups" = false
-    "datacenter" = "nbg1-dc3"
     "delete_protection" = false
     "firewall_ids" = []
     "id" = "8002775"
@@ -199,7 +195,7 @@ servers = [
     ]
     "rdns" = []
     "rebuild_protection" = false
-    "server_type" = "cx11"
+    "server_type" = "cpx12"
     "ssh_keys" = []
     "status" = "running"
   },
@@ -209,7 +205,6 @@ server_ids = {
   "8002775" = {
     "backup_window" = ""
     "backups" = false
-    "datacenter" = "nbg1-dc3"
     "delete_protection" = false
     "firewall_ids" = []
     "id" = "8002775"
@@ -232,7 +227,7 @@ server_ids = {
     ]
     "rdns" = []
     "rebuild_protection" = false
-    "server_type" = "cx11"
+    "server_type" = "cpx12"
     "ssh_keys" = []
     "status" = "running"
   }
@@ -242,7 +237,6 @@ server_names = {
   "server-1" = {
     "backup_window" = ""
     "backups" = false
-    "datacenter" = "nbg1-dc3"
     "delete_protection" = false
     "firewall_ids" = []
     "id" = "8002775"
@@ -265,7 +259,7 @@ server_names = {
     ]
     "rdns" = []
     "rebuild_protection" = false
-    "server_type" = "cx11"
+    "server_type" = "cpx12"
     "ssh_keys" = []
     "status" = "running"
   }
